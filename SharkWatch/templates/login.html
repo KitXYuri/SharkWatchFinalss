@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SharkWatch - Diver Login</title>
+    <link rel="stylesheet" href="SharkWatch.CSS"> 
+    <style>
+        /* Define fallback color variables if SharkWatch.CSS isn't loaded or doesn't define them */
+        :root {
+            --deep-sea: #001f3f;
+            --aquatic-teal: #00a8a8;
+            --ocean-blue: #007bff;
+        }
+
+        /* Login Container (Full Page Background/Layout) */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh; /* Use 100vh to fill the screen */
+            padding: 40px 20px;
+            background-color: var(--deep-sea); 
+            color: white;
+            /* Add background image styles here if needed, matching your screenshot */
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* The main login box card */
+        .login-card {
+            background-color: #ffffff;
+            color: var(--deep-sea);
+            padding: 40px; /* Increased padding */
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* Stronger shadow for depth */
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        /* SharkWatch Logo Icon */
+        .shark-logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        .shark-svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--aquatic-teal); /* Use fill instead of color for SVG */
+        }
+
+
+        .login-card h1 {
+            color: var(--aquatic-teal);
+            margin-bottom: 5px;
+            font-size: 2em;
+        }
+
+        .login-card p {
+            margin-bottom: 30px; /* More space below description */
+            color: #6c757d;
+            font-size: 1.05em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: #495057;
+        }
+
+        /* Input field styling */
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da; /* Thinner default border */
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--ocean-blue);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Focus ring for accessibility */
+            outline: none;
+        }
+
+        /* Start Dive Button */
+        .login-button {
+            background-color: var(--aquatic-teal);
+            color: white;
+            padding: 14px 25px; /* Slightly larger button */
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            width: 100%;
+            margin-top: 10px; /* Space above button */
+            transition: background-color 0.3s;
+        }
+
+        .login-button:hover {
+            background-color: #008f8f; /* Darker teal on hover */
+        }
+
+        /* Forgot Link */
+        .forgot-link {
+            display: block;
+            margin-top: 20px;
+            color: var(--ocean-blue);
+            text-decoration: none;
+            font-size: 0.95em;
+            transition: color 0.3s;
+        }
+        
+        .forgot-link:hover {
+            color: var(--deep-sea);
+        }
+    </style>
+</head>
+<body>
+
+    <section class="login-container">
+        <div class="login-card">
+            
+            <div class="shark-logo-container">
+                <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="shark-svg">
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 3.322 1.621 6.273 4.12 8.163l1.879-1.393A7.96 7.96 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8c0 1.25-.297 2.434-.82 3.5l1.697 1.258A9.957 9.957 0 0022 12zM12 24l-3-7h6l-3 7z"/>
+                </svg>
+            </div>
+
+            <h1>Diver Login</h1>
+            <p>Access the private research database and species contribution tools.</p>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="username">Diver ID (Username)</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Depth Key (Password)</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="login-button">
+                    Start Dive
+                </button>
+            </form>
+
+            <a href="#" class="forgot-link" onclick="alert('Contact the lead researcher to reset your depth key.')">Forgot Depth Key?</a>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SharkWatch - Diver Registration</title>
+    <link rel="stylesheet" href="SharkWatch.CSS"> 
+    <style>
+        /* Define fallback color variables if SharkWatch.CSS isn't loaded or doesn't define them */
+        :root {
+            --deep-sea: #001f3f;
+            --aquatic-teal: #00a8a8;
+            --ocean-blue: #007bff;
+        }
+
+        /* Registration Container (Full Page Background/Layout) */
+        .registration-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            background-color: var(--deep-sea); 
+            color: white;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* The main registration box card */
+        .registration-card {
+            background-color: #ffffff;
+            color: var(--deep-sea);
+            padding: 40px; 
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); 
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        /* SharkWatch Logo Icon */
+        .shark-logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        .shark-svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--aquatic-teal); 
+        }
+
+
+        .registration-card h1 {
+            color: var(--aquatic-teal);
+            margin-bottom: 5px;
+            font-size: 2em;
+        }
+
+        .registration-card p {
+            margin-bottom: 30px; 
+            color: #6c757d;
+            font-size: 1.05em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: #495057;
+        }
+
+        /* Input field styling */
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--ocean-blue);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+
+        /* Register Account Button */
+        .register-button {
+            background-color: var(--aquatic-teal);
+            color: white;
+            padding: 14px 25px; 
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 700;
+            width: 100%;
+            margin-top: 15px; 
+            transition: background-color 0.3s;
+        }
+
+        .register-button:hover {
+            background-color: #008f8f; 
+        }
+
+        /* Login Link */
+        .login-link {
+            display: block;
+            margin-top: 25px;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.95em;
+            transition: color 0.3s;
+        }
+
+        .login-link a {
+            color: var(--ocean-blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="registration-container">
+        <div class="registration-card">
+            
+            <div class="shark-logo-container">
+                <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="shark-svg">
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 3.322 1.621 6.273 4.12 8.163l1.879-1.393A7.96 7.96 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8c0 1.25-.297 2.434-.82 3.5l1.697 1.258A9.957 9.957 0 0022 12zM12 24l-3-7h6l-3 7z"/>
+                </svg>
+            </div>
+
+            <h1>New Diver Registration</h1>
+            <p>Join the research crew to log new species and contribute to the database.</p>
+            
+            <!-- Added onsubmit handler to call the JavaScript function -->
+            <form id="registrationForm" onsubmit="handleRegistration(event)">
+                
+                <div class="form-group">
+                    <label for="fullName">Researcher Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="diverId">Diver ID (Username)</label>
+                    <input type="text" id="diverId" name="diverId" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="depthKey">Depth Key (Password)</label>
+                    <input type="password" id="depthKey" name="depthKey" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmDepthKey">Confirm Depth Key</label>
+                    <input type="password" id="confirmDepthKey" name="confirmDepthKey" required>
+                </div>
+                
+                <button type="submit" class="register-button">
+                    Start Tracking
+                </button>
+            </form>
+
+            <p class="login-link">
+                Already have an account? <a href="diver-login.html">Diver Login</a>
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // Simple alert replacement for error messaging
+        function alert(message) {
+            const card = document.querySelector('.registration-card');
+            let errorBox = document.getElementById('errorMessageBox');
+            if (!errorBox) {
+                errorBox = document.createElement('div');
+                errorBox.id = 'errorMessageBox';
+                errorBox.style.cssText = 'padding: 10px; margin-top: 20px; color: red; border: 1px solid red; border-radius: 4px; background-color: #ffe0e0; font-size: 0.9em;';
+                card.insertBefore(errorBox, card.querySelector('form').nextSibling);
+            }
+            errorBox.textContent = message;
+        }
+
+        function handleRegistration(event) {
+            // Prevent the default form submission (which would cause a full page refresh)
+            event.preventDefault(); 
+
+            // Basic client-side validation (optional but good practice)
+            const password = document.getElementById('depthKey').value;
+            const confirmPassword = document.getElementById('confirmDepthKey').value;
+
+            // Clear previous errors
+            const errorBox = document.getElementById('errorMessageBox');
+            if (errorBox) errorBox.textContent = '';
+
+
+            if (password !== confirmPassword) {
+                alert('Error: The Depth Key and Confirm Depth Key must match.');
+                return;
+            }
+
+            // If successful, redirect to the greeting.html file.
+            window.location.href = 'greeting.html';
+        }
+    </script>
+</body>
+</html>

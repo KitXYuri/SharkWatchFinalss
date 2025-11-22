@@ -1,0 +1,79 @@
+<section id="admin-login-container" class="content-section" style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh; 
+    padding: 40px 20px;
+    background-color: var(--deep-sea, #001f3f); /* Consistent dark background */
+    color: white;
+">
+    <div class="admin-login-card" style="
+        background-color: var(--sand-yellow, #ffc107); /* Contrasting highlight color */
+        color: var(--deep-sea, #001f3f);
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+    ">
+        <h1 style="color: var(--deep-sea, #001f3f); margin-bottom: 5px; font-size: 2.5em;">
+            Command Center Access
+        </h1>
+        <p style="margin-bottom: 30px; color: #555;">
+            Authorized access for site administration and species data management.
+        </p>
+        
+        <form action="#" method="POST">
+            <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+                <label for="admin-id" style="display: block; margin-bottom: 8px; font-weight: 700;">Admin ID</label>
+                <input type="text" id="admin-id" name="admin-id" required style="
+                    width: 100%;
+                    padding: 12px;
+                    border: 2px solid #ced4da;
+                    border-radius: 6px;
+                    box-sizing: border-box;
+                    background-color: #fff;
+                    color: var(--deep-sea);
+                ">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 25px; text-align: left;">
+                <label for="admin-key" style="display: block; margin-bottom: 8px; font-weight: 700;">Authorization Key</label>
+                <input type="password" id="admin-key" name="admin-key" required style="
+                    width: 100%;
+                    padding: 12px;
+                    border: 2px solid #ced4da;
+                    border-radius: 6px;
+                    box-sizing: border-box;
+                    background-color: #fff;
+                    color: var(--deep-sea);
+                ">
+            </div>
+            
+            <button type="submit" class="admin-login-button" style="
+                background-color: var(--ocean-blue, #007bff); /* Blue CTA */
+                color: white;
+                padding: 14px 25px;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 1.2em;
+                font-weight: 700;
+                width: 100%;
+                transition: background-color 0.3s;
+            ">
+                Launch System
+            </button>
+        </form>
+
+        <a href="#" style="
+            display: block;
+            margin-top: 20px;
+            color: var(--deep-sea, #001f3f);
+            text-decoration: underline;
+            font-size: 0.9em;
+        " onclick="alert('Contact the system administrator via secure channel to obtain a new Authorization Key.')">Request New Authorization Key</a>
+    </div>
+</section>

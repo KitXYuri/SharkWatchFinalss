@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SharkWatch</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='SharkWatch.CSS')}}">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div id="logo-link" onclick="navigate('home')">
+                <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 3.322 1.621 6.273 4.12 8.163l1.879-1.393A7.96 7.96 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8c0 1.25-.297 2.434-.82 3.5l1.697 1.258A9.957 9.957 0 0022 12zM12 24l-3-7h6l-3 7z"/>
+                </svg>
+                <span class="tracking-wider">SharkWatch</span>
+            </div>
+
+            <nav>
+                <button class="nav-button" onclick="navigate('home')">Home</button>
+                <button class="nav-button" onclick="navigate('list')">Shark List</button>
+                <button class="nav-button" onclick="navigate('about')"> About</button>
+            </nav>
+
+            <div class="search-container">
+                <input type="text" id="searchInput" onkeyup="filterSharks()" placeholder="Search by name or family...">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="contentContainer">
+        </div>
+
+        <div id="messageBox" class="hidden" onclick="hideMessageBox()">
+            <div class="message-content" onclick="event.stopPropagation()">
+                <h3 id="messageTitle">Notification</h3>
+                <p id="messageBody"></p>
+                <button onclick="hideMessageBox()" class="message-button">Close</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+
+            <div>
+                <h4>The Archive</h4>
+                <ul>
+                    <li><a href="#" onclick="showMessageBox('Privacy Policy: We respect your privacy and only use cookies for basic site functionality.')">Privacy Policy</a></li>
+                    <li><a href="#" onclick="showMessageBox('Terms of Use: All data is provided for educational purposes. Commercial use requires permission.')">Terms of Use</a></li>
+                    <li><a href="#" onclick="showMessageBox('Data Sources: Data compiled from IUCN Red List, FishBase, and peer-reviewed scientific journals.')">Data Sources & Citations</a></li>
+                </ul>
+            </div>
+
+            <div class="research-vessel">
+                <h4>The Research Vessel</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter/X"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.795-1.574 2.164-2.722-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.484 0-6.31 2.826-6.31 6.307 0 .493.056.97.168 1.428-5.248-.264-9.914-2.783-13.036-6.611-.541.933-.85 2.028-.85 3.189 0 2.185 1.111 4.102 2.793 5.228-.975-.032-1.892-.298-2.693-.742v.08c0 3.064 2.18 5.617 5.074 6.195-.53.144-1.092.222-1.673.222-.407 0-.802-.04-1.189-.115.803 2.515 3.136 4.344 5.92 4.393-2.167 1.701-4.897 2.712-7.85 2.712-.511 0-1.016-.03-1.512-.088 2.805 1.782 6.136 2.825 9.71 2.825 11.65 0 18.04-9.66 18.04-18.04 0-.275-.006-.548-.018-.82z"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.77 1.637 4.908 4.908.058 1.267.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.252-1.637 4.77-4.908 4.908-1.267.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.77-1.637-4.908-4.908-.058-1.267-.07-1.646-.07-4.85s.012-3.584.07-4.85c.148-3.252 1.637-4.77 4.908-4.908 1.267-.058 1.646-.07 4.85-.07zM12-2.163c-3.259 0-3.666.014-4.947.072-4.358.204-6.79 2.658-7.004 7.004-.058 1.281-.072 1.688-.072 4.947 0 3.259.014 3.666.072 4.947.204 4.358 2.658 6.79 7.004 7.004 1.281.058 1.688.072 4.947.072s3.666-.014 4.947-.072c4.354-.204 6.78-2.658 7.004-7.004.058-1.281.072-1.688.072-4.947 0-3.259-.014-3.666-.072-4.947-.204-4.359-2.652-6.791-7.004-7.004-1.281-.058-1.688-.072-4.947-.072zM12 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.5-11.458c0 1.059-.858 1.917-1.917 1.917s-1.917-.858-1.917-1.917c0-1.059.858-1.917 1.917-1.917s1.917.858 1.917 1.917z"/></svg></a>
+                </div>
+        <a href="https://teamwater.org/"
+        target="_blank" 
+        rel="noopener noreferrer" 
+        class="cta-button">
+        Support Clean Water & Ocean Conservation
+    </a>
+            </div>
+
+            <div class="depth-pressure">
+                <h4>Depth & Pressure</h4>
+                <p>Last Updated: <span id="lastUpdated">Oct 5, 2025</span></p>
+                <p class="font-semibold" style="margin-top: 4px;">Species Logged: <span id="sharkCount" class="text-sand-yellow">0</span></p>
+                <p class="mt-4" style="font-size: 12px;">A single drop in the ocean of life.</p>
+                <p class="mt-2" style="font-size: 14px;">&copy; 2025 SharkWatch. Dive Deeper.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        const SHARK_DATA = [
+            {
+                id: 1,
+                name: 'Great White Shark',
+                scientificName: 'Carcharodon carcharias',
+                family: 'Lamnidae',
+                maxSizeMeters: 6,
+                maxWeightKg: 2268,
+                diet: 'Fish, seals, dolphins, seabirds',
+                habitat: 'Coastal and offshore waters worldwide',
+                status: 'Vulnerable',
+                fact: 'A Great White Shark can swim at bursts of over 56 kilometers per hour (35 mph).',
+                imageUrl : "{{ url_for('static', filename='Sharks/GreatWhiteShark.png') }}"
+            },
+            {
+                id: 2,
+                name: 'Tiger Shark',
+                scientificName: 'Galeocerdo cuvier',
+                family: 'Carcharhinidae',
+                maxSizeMeters: 5.5,
+                maxWeightKg: 1500,
+                diet: 'Fish, seals, birds, squid, turtles, sea snakes',
+                habitat: 'Tropical and temperate oceans',
+                status: 'Near Threatened',
+                fact: 'Tiger sharks are true scavengers and possess a remarkable sense of smell and sight, allowing them to hunt effectively even in murky water.',
+                imageUrl: "{{ url_for('static', filename='Sharks/Tiger.jpg') }}"
+            },
+            {
+                id: 3,
+                name: 'Whale Shark',
+                scientificName: 'Rhincodon typus',
+                family: 'Rhincodontidae',
+                maxSizeMeters: 18.8,
+                maxWeightKg: 21500,
+                diet: 'Plankton, small fish, krill',
+                habitat: 'Open ocean, tropical waters',
+                status: 'Endangered',
+                fact: 'The Whale Shark is the largest known fish species on Earth, yet its teeth are minuscule and non-functional, as it is a gentle filter feeder.',
+                imageUrl: "{{ url_for('static', filename='Sharks/Whale.jpg') }}"
+            },
+            {
+                id: 4,
+                name: 'Hammerhead Shark',
+                scientificName: 'Sphyrna zygaena',
+                family: 'Sphyrnidae',
+                maxSizeMeters: 4.2,
+                maxWeightKg: 580,
+                diet: 'Fish, rays, crustaceans, squid',
+                habitat: 'Coastal warm-temperate and tropical waters',
+                status: 'Vulnerable',
+                fact: 'The "hammer" cephalofoil head is used to spread out their sensory organs to better scan for the electrical signals of hidden prey, like stingrays buried in the sand.',
+                imageUrl: "{{ url_for('static', filename='Sharks/Hammer.jpg') }}"
+            },
+            {
+                id: 5,
+                name: 'Greenland Shark',
+                scientificName: 'Somniosus microcephalus',
+                family: 'Somniosidae',
+                maxSizeMeters: 7.3,
+                maxWeightKg: 1400,
+                diet: 'Fish, seals, small whales, carrion',
+                habitat: 'Arctic and North Atlantic deep waters',
+                status: 'Near Threatened',
+                fact: 'The Greenland Shark has the longest lifespan of any known vertebrate, estimated to be between 272 and 500 years, due to its extremely slow metabolism in cold water.',
+                imageUrl: "{{ url_for('static', filename='Sharks/Green.jpg') }}"
+            },
+            {
+                id: 6,
+                name: 'Bull Shark',
+                scientificName: 'Carcharhinus leucas',
+                family: 'Carcharhinidae',
+                maxSizeMeters: 3.5,
+                maxWeightKg: 315,
+                diet: 'Fish, other sharks, dolphins, turtles',
+                habitat: 'Shallow coastal waters, rivers, and lakes',
+                status: 'Vulnerable',
+                fact: 'Bull Sharks are euryhaline, meaning they can thrive in both salt and fresh water and often travel far up rivers.',
+                imageUrl: "{{ url_for('static', filename='Sharks/Bull.jpg') }}"
+            },
+            {
+                id: 7,
+                name: 'Shortfin Mako Shark',
+                scientificName: 'Isurus oxyrinchus',
+                family: 'Lamnidae',
+                maxSizeMeters: 4,
+                maxWeightKg: 570,
+                diet: 'Bony fish, squid, other sharks',
+                habitat: 'Pelagic temperate and tropical waters',
+                status: 'Endangered',
+                fact: 'Recognized as the fastest shark species, the Shortfin Mako can achieve speeds of up to 45 mph (74 km/h) in bursts.',
+                imageUrl: "{{ url_for('static', filename='Sharks/Mako.jpg') }}"
+            },
+            {
+                id: 8,
+                name: 'Blue Shark',
+                scientificName: 'Prionace glauca',
+                family: 'Carcharhinidae',
+                maxSizeMeters: 3.8,
+                maxWeightKg: 205,
+                diet: 'Small fish, squid, cuttlefish, seabirds',
+                habitat: 'Deep, open ocean, temperate and tropical waters',
+                status: 'Near Threatened',
+                fact: 'Named for its brilliant blue coloration, the Blue Shark is one of the most widely distributed shark species in the world.',
+                imageUrl: "{{ url_for('static', filename='Sharks/Blue.jpg') }}"
+            },
+            {
+                id: 9,
+                name: 'Basking Shark',
+                scientificName: 'Cetorhinus maximus',
+                family: 'Cetorhinidae',
+                maxSizeMeters: 12,
+                maxWeightKg: 5200,
+                diet: 'Zooplankton',
+                habitat: 'Coastal and offshore temperate waters',
+                status: 'Vulnerable',
+                fact: 'The Basking Shark is the second-largest fish, filtering up to 2,000 tons of water per hour to catch microscopic prey.',
+                imageUrl: "{{ url_for('static', filename='Sharks/Basking.jpg') }}"
+            },
+            {
+                id: 10,
+                name: 'Angel Shark',
+                scientificName: 'Squatina squatina',
+                family: 'Squatinidae',
+                maxSizeMeters: 2.4,
+                maxWeightKg: 80,
+                diet: 'Flatfish, crustaceans, mollusks',
+                habitat: 'Shallow sandy or muddy bottoms near coastlines',
+                status: 'Critically Endangered',
+                fact: 'Angel Sharks have flattened bodies and wide pectoral fins, making them look more like rays, and they hide under the sand to ambush prey.',
+                imageUrl: "{{ url_for('static', filename='Sharks/Angel.jpg') }}"
+            },
+            {
+                id: 11,
+                name: 'Oceanic Whitetip Shark',
+                scientificName: 'Carcharhinus longimanus',
+                family: 'Carcharhinidae',
+                maxSizeMeters: 4,
+                maxWeightKg: 167,
+                diet: 'Bony fish, squid, turtles, carrion',
+                habitat: 'Deep, open ocean, far from coastlines',
+                status: 'Critically Endangered',
+                fact: 'This species is instantly recognizable by the white tips on its dorsal, pectoral, and caudal fins, which contrast sharply with its grayish body.',
+                imageUrl: "{{ url_for('static', filename='Sharks/Oceanic.jpg') }}"
+            }
+        ];
+
+        let currentPage = 'home';
+        const contentContainer = document.getElementById('contentContainer');
+        const sharkCountElement = document.getElementById('sharkCount');
+        const messageBox = document.getElementById('messageBox');
+
+        const formatMetrics = (kg, m) => {
+            const lbs = (kg * 2.20462).toFixed(0);
+            const feet = (m * 3.28084).toFixed(1);
+            return `${m} m (${feet} ft) / ${kg} kg (${lbs} lbs)`;
+        };
+
+        function navigate(view) {
+            currentPage = view;
+            document.getElementById('searchInput').value = '';
+            render();
+        }
+
+        function render() {
+            if (currentPage === 'home') {
+                renderHome();
+            } else if (currentPage === 'list') {
+                renderSharkList(SHARK_DATA);
+            } else if (currentPage === 'about') {
+                renderAbout();
+            } else if (currentPage === 'registerSuccess') { // <-- NEW PAGE RENDER
+                renderRegisterSuccess();
+            }
+        }
+
+        function renderHome() {
+            contentContainer.innerHTML = `
+                <section class="content-section">
+                    <h1>
+                        Welcome to SharkWatch: Your Essential Guide to the World's Chondrichthyes.
+                    </h1>
+                    <p>
+                        Inspired by the ultimate cataloging system, <strong style="color: var(--aquatic-teal);">SharkWatch</strong> is dedicated to documenting every known species of shark, skate, and ray. Our mission is to promote education and conservation by providing accurate, up-to-date data on these incredible apex predators.
+                        <br><br>
+                        Use the <a href="#" onclick="navigate('list')" style="color: var(--ocean-blue); font-weight: 600; transition: color 0.2s;">Shark List</a> to dive into a specific species' profile, or use the <strong style="color: var(--aquatic-teal);">Search Bar</strong> above to find information on its <strong style="color: var(--aquatic-teal);">weight, size, habitat, diet, conservation status,</strong> and more. Start your deep-sea journey now and discover the diversity beneath the waves!
+                    </p>
+                </section>
+
+                <section class="fact-section">
+                    <div class="fact-header">
+                        <h2>Did You Know?</h2>
+                        <button onclick="displayRandomFact()" class="fact-button">
+                            Generate New Fact
+                        </button>
+                    </div>
+                    <div class="fact-display">
+                        <p id="randomFactDisplay">
+                        </p>
+                    </div>
+                </section>
+            `;
+            displayRandomFact();
+        }
+        
+        // --- NEW FUNCTION FOR REGISTER SUCCESS LANDING PAGE ---
+        function renderRegisterSuccess() {
+            contentContainer.innerHTML = `
+                <section class="content-section" style="text-align: center; max-width: 600px; margin: 40px auto; padding: 30px; border-radius: 12px; border: 2px solid var(--aquatic-teal); background-color: var(--deep-sea); color: #FFF;">
+                    <h1 style="color: var(--sand-yellow); font-size: 48px; margin-bottom: 10px;">
+                        Registration Complete! 🦈
+                    </h1>
+                    <p class="lead-paragraph" style="font-size: 18px; color: #FFF; margin-bottom: 25px;">
+                        Welcome aboard the SharkWatch Research Vessel. Your dive access has been granted.
+                    </p>
+
+                    <p style="margin-bottom: 40px; font-size: 16px;">
+                        You can now explore the full catalog of Chondrichthyes species and stay updated on the latest conservation efforts.
+                    </p>
+
+                    <button onclick="navigate('list')" class="cta-button">
+                        Dive into the Shark List &rarr;
+                    </button>
+                    <button onclick="navigate('home')" class="back-button" style="margin-top: 10px;">
+                        Return to Home
+                    </button>
+                </section>
+            `;
+        }
+        // ----------------------------------------------------
+
+
+        function renderSharkList(sharks) {
+            contentContainer.innerHTML = `
+                <h1 class="shark-list-title">Shark Species Catalog (${sharks.length} Found)</h1>
+                <div id="sharkGrid">
+                </div>
+            `;
+            const sharkGrid = document.getElementById('sharkGrid');
+            if (sharks.length === 0) {
+                sharkGrid.innerHTML = '<p class="no-sharks">No sharks found matching your criteria. Try a different search term.</p>';
+                return;
+            }
+
+            sharks.forEach(shark => {
+                const card = document.createElement('div');
+                card.className = 'shark-card';
+                card.innerHTML = `
+                    <h2>${shark.name}</h2>
+                    <p class="italic" style="color: var(--deep-sea);">${shark.scientificName}</p>
+                    <div>
+                        <p><strong style="font-weight: 600;">Family:</strong> ${shark.family}</p>
+                        <p><strong style="font-weight: 600;">Size/Weight:</strong> ${formatMetrics(shark.maxWeightKg, shark.maxSizeMeters)}</p>
+                        <p><strong style="font-weight: 600;">Habitat:</strong> ${shark.habitat}</p>
+                        <p><strong style="font-weight: 600;">Conservation:</strong> <span class="status-badge status-${shark.status.replace(/\s/g, '')}">${shark.status}</span></p>
+                    </div>
+                `;
+                card.onclick = () => showSharkProfile(shark);
+                sharkGrid.appendChild(card);
+            });
+        }
+
+        function displayRandomFact() {
+            const factDisplay = document.getElementById('randomFactDisplay');
+            if (factDisplay) {
+                const randomIndex = Math.floor(Math.random() * SHARK_DATA.length);
+                factDisplay.textContent = SHARK_DATA[randomIndex].fact;
+            }
+        }
+
+        function filterSharks() {
+            if (currentPage !== 'list') return;
+
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filteredSharks = SHARK_DATA.filter(shark => {
+                return shark.name.toLowerCase().includes(searchTerm) ||
+                       shark.scientificName.toLowerCase().includes(searchTerm) ||
+                       shark.family.toLowerCase().includes(searchTerm);
+            });
+            renderSharkList(filteredSharks);
+        }
+
+        function showMessageBox(content, title = 'SharkWatch Info') {
+            document.getElementById('messageTitle').textContent = title;
+            document.getElementById('messageBody').textContent = content;
+            messageBox.classList.add('active');
+        }
+
+        function hideMessageBox() {
+            messageBox.classList.remove('active');
+        }
+
+        function showSharkProfile(shark) {
+            
+            const profileContent = `
+                <div class="content-section">
+                    <h1 style="font-size: 32px; margin-bottom: 8px;">${shark.name} Profile</h1>
+                    <p class="italic" style="font-size: 18px; margin-bottom: 16px;">(${shark.scientificName})</p>
+
+                    <div class="profile-layout">
+                        <div class="image-column">
+                            <img src="${shark.imageUrl}" alt="Photo of ${shark.name}" class="shark-image">
+                        </div>
+
+                        <div class="info-column">
+                            <p style="font-size: 18px; font-weight: 500; margin-bottom: 16px;">
+                                <strong style="color: var(--ocean-blue);">Fun Fact:</strong> ${shark.fact}
+                            </p>
+
+                            <div class="profile-stats-grid">
+                                <div>
+                                    <h3>Key Statistics</h3>
+                                    <ul style="list-style: none; padding: 0;">
+                                        <li><strong style="font-weight: 600;">Family:</strong> ${shark.family}</li>
+                                        <li><strong style="font-weight: 600;">Max Size:</strong> ${shark.maxSizeMeters} meters</li>
+                                        <li><strong style="font-weight: 600;">Max Weight:</strong> ${shark.maxWeightKg} kg</li>
+                                        <li><strong style="font-weight: 600;">Conservation Status:</strong> <span class="status-badge status-${shark.status.replace(/\s/g, '')} font-bold">${shark.status}</span></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3>Ecology</h3>
+                                    <ul style="list-style: none; padding: 0;">
+                                        <li><strong style="font-weight: 600;">Diet:</strong> ${shark.diet}</li>
+                                        <li><strong style="font-weight: 600;">Habitat:</strong> ${shark.habitat}</li>
+                                        <li><strong style="font-weight: 600;">Life Cycle:</strong> Unknown</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="back-button-container">
+                        <button onclick="navigate('list')" class="back-button">
+                            &larr; Back to Shark List
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            contentContainer.innerHTML = profileContent;
+            currentPage = 'profile';
+        }
+
+        function renderAbout() {
+            contentContainer.innerHTML = `
+                <section id="about-hero" class="content-section about-hero">
+                    <h1>Our Mission: Dive Deeper into Chondrichthyes</h1>
+                    <p class="lead-paragraph">
+                        <strong style="color: var(--aquatic-teal);">SharkWatch</strong> is more than just a catalog; it's a vital educational resource dedicated to all **Chondrichthyes** species—sharks, skates, rays, and chimaeras. We aim to replace fear with fascination by providing accurate, science-backed information on these crucial apex predators.
+                    </p>
+                </section>
+
+                <section id="about-pillars" class="content-section">
+                    <h2>The Three Pillars of SharkWatch</h2>
+                    <div class="pillar-grid">
+                        <div class="pillar-card">
+                            <span class="icon" style="color: var(--aquatic-teal);">投</span>
+                            <h3>Data Archival</h3>
+                            <p>We aggregate data from leading marine science institutions (IUCN Red List, FishBase) to create comprehensive, species-level profiles. Our goal is a single source of truth for shark biology and metrics.</p>
+                        </div>
+                        <div class="pillar-card">
+                            <span class="icon" style="color: var(--ocean-blue);">庁</span>
+                            <h3>Education & Awareness</h3>
+                            <p>Through accessible facts, clear conservation statuses, and detailed ecological information, we strive to inform the public and foster a greater understanding of ocean biodiversity.</p>
+                        </div>
+                        <div class="pillar-card">
+                            <span class="icon" style="color: var(--sand-yellow);">倹</span>
+                            <h3>Conservation Advocacy</h3>
+                            <p>Every logged species and statistic serves as a reminder of the threats facing Chondrichthyes. We actively promote and link to global conservation efforts to help protect these vulnerable animals.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="about-team" class="content-section team-section">
+                    <h2>The Research Team</h2>
+                    <p>SharkWatch is maintained by a dedicated group of marine science enthusiasts, developers, and designers passionate about life beneath the waves.</p>
+                    <div class="team-meta-info">
+                        <p>This project is driven by <strong style="color: var(--aquatic-teal);">volunteer work</strong> and a shared passion for the ocean.</p>
+                        <button onclick="showMessageBox('Get Involved: Submit a pull request on GitHub or email us your research contribution ideas!')" class="cta-button">
+                            Join The Crew
+                        </button>
+                    </div>
+                </section>
+            `;
+        }
+
+        window.onload = function() {
+            sharkCountElement.textContent = SHARK_DATA.length;
+            // For a successful registration, you would navigate to the new page like this:
+            // navigate('registerSuccess');
+            // But for initial load, we'll keep it as 'home'
+            navigate('home');
+        };
+    </script>
+
+</body>
+</html>

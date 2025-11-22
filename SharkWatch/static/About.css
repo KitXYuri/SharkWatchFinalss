@@ -1,0 +1,89 @@
+/* ======================================= */
+/* ## ABOUT PAGE STYLES */
+/* ======================================= */
+
+.about-hero {
+    /* Use the sand color to make the main title pop against the white background, 
+       but use Ocean Blue for the H1 as per your existing style */
+    border-left: 8px solid var(--sand-yellow);
+    padding-left: 24px;
+}
+
+.about-hero h1 {
+    font-size: 44px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.lead-paragraph {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+/* Pillar Grid */
+.pillar-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 32px;
+}
+
+@media (min-width: 768px) {
+    .pillar-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.pillar-card {
+    padding: 24px;
+    background-color: var(--shark-gray); /* Light gray card background for contrast */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-bottom: 4px solid var(--ocean-blue);
+    color: var(--deep-sea);
+}
+
+.pillar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-bottom-color: var(--aquatic-teal);
+}
+
+.pillar-card .icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.pillar-card h3 {
+    font-size: 22px;
+    color: var(--deep-sea);
+    margin-bottom: 10px;
+}
+
+.pillar-card p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Team Section */
+.team-section {
+    text-align: center;
+}
+
+.team-meta-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    padding: 20px;
+    border: 2px dashed var(--aquatic-teal);
+    border-radius: 12px;
+}
+
+.team-meta-info p {
+    font-style: italic;
+    font-size: 16px;
+}
